@@ -1,0 +1,143 @@
+name: build-web-office
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Restore web source files
+        run: |
+          cat > /tmp/web.b64 <<'B64EOF'
+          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
+          B64EOF
+          base64 -d /tmp/web.b64 > /tmp/web.tar.gz
+          tar xzf /tmp/web.tar.gz
+          ls web web/stubs
+      - name: Install deps (renderer-only build, no native modules needed)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the web office UI (original munder-difflin renderer + web shim)
+        run: NODE_OPTIONS=--max-old-space-size=4096 npx vite build --config web/vite.config.web.mjs
+      - name: Assemble the Pages site (new UI at /, cubicle command center preserved at /office/)
+        run: |
+          set -e
+          cd office-layer/cubicle/public
+          mkdir -p office
+          find . -maxdepth 1 -mindepth 1 ! -name office ! -name _headers -exec git mv {} office/ \;
+          cd "$GITHUB_WORKSPACE"
+          cp -r web/dist/. office-layer/cubicle/public/
+          ls office-layer/cubicle/public office-layer/cubicle/public/office | head -40
+      - name: Commit, push, PR, merge
+        run: |
+          set -e
+          git config user.name "rd-web-bot"
+          git config user.email "m-abdelfattah-rd@users.noreply.github.com"
+          git checkout -b web-office-ui
+          git add -A
+          git commit -m "Web office: original munder-difflin UI (renderer+shim) at /, cubicle preserved at /office/"
+          git push -u origin web-office-ui
+          gh pr create --base main --head web-office-ui \
+            --title "Web office: original munder-difflin look, cubicle features kept at /office/" \
+            --body "Builds the upstream Electron renderer as a static web app (web/ shim replaces desktop APIs; roster seeded from the presidential office). The cubicle command center moves to /office/ untouched. No upstream source files modified; new files live under web/ and office-layer/."
+          gh pr merge web-office-ui --merge --delete-branch
