@@ -1,0 +1,19 @@
+{
+ "gemini": {
+  "day": "2026-11-30",
+  "calls_today": 2,
+  "prompt_tokens_today": 358,
+  "output_tokens_today": 310,
+  "calls_total": 2,
+  "last_status": "ok",
+  "model": "models/gemini-3.5-flash-lite",
+  "last_run": "2026-11-30T13:50:20.866918+00:00",
+  "tried": [
+   "models/gemini-3.5-flash-lite",
+   "models/gemini-3.6-flash",
+   "models/gemini-3.7-flash",
+   "models/gemini-3.8-flash"
+  ]
+ },
+ "note": "measured by ops-digest only; other sources are not wired (غير مقاس)"
+}
