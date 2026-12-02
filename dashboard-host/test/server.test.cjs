@@ -13,7 +13,7 @@ const snapFile = path.join(dir, 'snap.json');
 fs.writeFileSync(snapFile, JSON.stringify({
   agents: [{ id: 'a1', name: 'Agent One', role: 'R', state: 'working', engine: 'x', token: 'LEAK', memory: 'LEAK' }],
   tasks: [{ id: 't1', title: 'Do it', status: 'doing', assignee: 'Agent One', body: 'LEAK' }],
-  connections: [{ engine: 'e1', installed: true, signedIn: false, token: 'LEAK' }],
+  connections: [{ engine: 'e1', installed: 'yes', signedIn: true, agents: 2, token: 'LEAK' }],
   constitution: 'LEAK',
 }));
 
@@ -58,7 +58,20 @@ test('projection drops non-whitelisted fields (no leaks)', async () => {
     assert.ok(!r.body.includes('LEAK'), p);
   }
   const f = JSON.parse((await call('GET', '/api/floor', auth)).body);
-  assert.deepEqual(Object.keys(f.agents[0]).sort(), ['engine', 'id', 'name', 'role', 'state']);
+  assert.deepEqual(Object.keys(f.agents[0]).sort(), ['engine', 'id', 'isGod', 'name', 'role', 'state']);
+});
+test('connections are tri-state; booleans or junk become unknown', async () => {
+  const c = JSON.parse((await call('GET', '/api/connections', auth)).body).connections[0];
+  assert.deepEqual(c, { engine: 'e1', installed: 'yes', signedIn: 'unknown', agents: 2 });
+});
+test('real upstream states pass through, junk becomes idle', async () => {
+  const f = path.join(dir, 'snap2.json');
+  fs.writeFileSync(f, JSON.stringify({ agents: [{ id: '1', state: 'blocked' }, { id: '2', state: 'archived' }, { id: '3', state: 'hax' }] }));
+  const s2 = createServer({ secret: SECRET, snapshotPath: f });
+  await new Promise((r) => s2.listen(0, '127.0.0.1', r));
+  const out = await new Promise((resolve) => http.get({ host: '127.0.0.1', port: s2.address().port, path: '/api/floor', headers: auth }, (res) => { let b=''; res.on('data',d=>b+=d); res.on('end',()=>resolve(JSON.parse(b))); }));
+  s2.close();
+  assert.deepEqual(out.agents.map((a) => a.state), ['blocked', 'archived', 'idle']);
 });
 test('query string does not change routing', async () => {
   assert.equal((await call('GET', '/api/floor?x=../../etc', auth)).code, 200);
