@@ -298,3 +298,10 @@ Upstream also lists 12 engines: Claude Code, Codex, Gemini CLI, Antigravity, Gro
 | Resources and quotas | exists |
 | Draft review and quality gates | exists |
 | Evidence sheet / reports | to inventory |
+
+## Fork additions (not upstream)
+
+| Feature | Requirement | Version | Status |
+|---|---|---|---|
+| Connections: several accounts per provider (add, edit, remove, default), per-account status; providers Antigravity, GitHub Copilot, OpenCode with Ollama, Instinct, Muse (Muse is metadata only, status unknown unless a real check exists); no secrets in git, UI never shows a saved secret | FR-10 | v0.7 | not started |
+| Local dashboard host, exporter, Pages bridge, read-only dashboard page | FR-4, FR-8 | v0.4 to v0.5 | prepared-untested |
