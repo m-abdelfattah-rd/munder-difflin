@@ -1,0 +1,14 @@
+title = "munder-difflin fork gitleaks config"
+[extend]
+useDefault = true
+[allowlist]
+description = "Upstream public analytics key in static pages (PostHog project keys are public by design), generated blog assets, and test fixtures with fake secrets. Reviewed Dec 2 2026 against upstream c0ec112; every other path stays scanned."
+paths = [
+  '''^docs/blog/''',
+  '''^docs/(index|wall)\.html$''',
+  '''^docs/pro/index\.html$''',
+  '''^blog/src/_includes/base\.njk$''',
+  '''^tools/landing-halloween/base\.html$''',
+  '''^test/(repro/.*|voice-messages\.test\.cjs|slack-timeout\.test\.cjs)$''',
+  '''^package-lock\.json$''',
+]
