@@ -11,4 +11,7 @@ paths = [
   '''^tools/landing-halloween/base\.html$''',
   '''^test/(repro/.*|voice-messages\.test\.cjs|slack-timeout\.test\.cjs)$''',
   '''^package-lock\.json$''',
+  '''^docs/download\.html$''',
+  '''^index-[A-Za-z0-9]+\.js$''',
+  '''^office-layer/cubicle/public/assets/index-[A-Za-z0-9]+\.js$''',
 ]
