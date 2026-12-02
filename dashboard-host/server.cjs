@@ -13,9 +13,11 @@ const http = require('node:http');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
 
-const VERSION = '0.4.0-prepared';
-const ALLOWED_STATES = new Set(['idle', 'working', 'sleeping']);
-const ALLOWED_TASK_STATUS = new Set(['todo', 'doing', 'blocked', 'review', 'done']);
+const VERSION = '0.4.1-prepared';
+// Real upstream registry values (hive.ts RegistryAgent.status) plus the flags sleeping/archived/stopped.
+const ALLOWED_STATES = new Set(['idle', 'working', 'blocked', 'gone', 'sleeping', 'archived', 'stopped']);
+const ALLOWED_TASK_STATUS = new Set(['todo', 'queued', 'doing', 'blocked', 'review', 'done', 'other']);
+const YNU = new Set(['yes', 'no', 'unknown']);
 
 function str(v, max = 80) {
   return typeof v === 'string' ? v.slice(0, max) : '';
@@ -30,6 +32,7 @@ function projectFloor(snap) {
     role: str(a && a.role),
     state: ALLOWED_STATES.has(a && a.state) ? a.state : 'idle',
     engine: str(a && a.engine, 40),
+    isGod: !!(a && a.isGod === true),
   }));
 }
 function projectTasks(snap) {
@@ -45,8 +48,9 @@ function projectConnections(snap) {
   const list = Array.isArray(snap && snap.connections) ? snap.connections : [];
   return list.slice(0, 50).map((c) => ({
     engine: str(c && c.engine, 40),
-    installed: !!(c && c.installed === true),
-    signedIn: !!(c && c.signedIn === true),
+    installed: YNU.has(c && c.installed) ? c.installed : 'unknown',
+    signedIn: YNU.has(c && c.signedIn) ? c.signedIn : 'unknown',
+    agents: Number.isInteger(c && c.agents) && c.agents >= 0 ? Math.min(c.agents, 1000) : 0,
   }));
 }
 
