@@ -1,5 +1,5 @@
 <#
- setup-windows.ps1  (PREPARED, UNTESTED on a real Windows machine)
+ setup-windows.ps1  (SECONDARY, UNTESTED: the owner's machine is Kali Linux, see docs/SETUP.md and scripts/setup-linux.sh; never run on Windows)
  Run from the repo folder in PowerShell:  powershell -ExecutionPolicy Bypass -File scripts\setup-windows.ps1
  Optional cloudflared install:            ... -File scripts\setup-windows.ps1 -WithCloudflared
  What it does: checks and installs git, Node 22, Python 3 and the C++ build tools via winget (free),
