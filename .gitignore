@@ -35,3 +35,12 @@ docs/blog-preview-*/
 # Finder duplicate files, e.g. "spec 2.js", "sitemap 2.xml"
 *\ 2.*
 *\ [0-9].*
+
+# v0.3 data protection
+private/
+.private/
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
